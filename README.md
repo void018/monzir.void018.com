@@ -5,8 +5,8 @@ A one-page site for monzir.void018.com, in plain HTML and CSS. There is no build
 ```
 index.html           all the text
 assets/site.css      styles; the colors are in :root at the top
-assets/schibsted-grotesk.woff2     the font (Schibsted Grotesk, SIL Open Font License), with its license
-images/              link preview image and project pictures
+assets/geologica.woff2     the font (Geologica, SIL Open Font License), with its license
+images/              project pictures and link preview image
 ```
 
 ## Publishing

@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monzir Hafez | AI Engineer</title>
-  <meta name="description" content="Monzir Hafez, AI engineer: healthcare AI agents, evaluation and computer vision. Google DeepMind Scholar at AIMS South Africa.">
-  <meta name="theme-color" content="#b9ead2">
+  <meta name="description" content="Monzir Hafez, AI engineer who also builds games and apps. Healthcare agents, computer vision, Unity games and Flutter apps.">
+  <meta name="theme-color" content="#9be7c4">
   <link rel="canonical" href="https://monzir.void018.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Monzir Hafez | AI Engineer">
-  <meta property="og:description" content="Healthcare AI agents, how to test them, and computer vision for video.">
+  <meta property="og:description" content="AI, games and apps: healthcare agents, computer vision, Unity and Flutter.">
   <meta property="og:url" content="https://monzir.void018.com/">
   <meta property="og:image" content="https://monzir.void018.com/images/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -18,134 +18,222 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/geologica.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <a class="skip-link" href="#research">Skip to research</a>
+  <a class="skip-link" href="#ai">Skip to the projects</a>
 
-  <header class="sheet">
-    <div class="wrap">
-      <nav class="nav" aria-label="Main">
-        <a href="#research">Research</a>
-        <a href="#agent">Health agent</a>
-        <a href="#video">Video</a>
-        <a href="#projects">Projects</a>
-        <a href="#background">Background</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <h1>Monzir Hafez</h1>
-      <div class="intro">
-        <p>I'm an AI engineer. At Conefia I build a healthcare AI agent and study how to test it. I'm also a Google DeepMind Scholar at AIMS South Africa, studying for a master's in AI for Science.</p>
-        <div class="actions">
-          <a class="btn btn-main" href="mailto:muntherhafiz474@gmail.com">Email me</a>
-          <a class="btn" href="https://github.com/abualmun">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/monzir-hafez">LinkedIn</a>
-        </div>
+  <header class="wrap top">
+    <h1>Monzir Hafez</h1>
+    <div class="intro">
+      <p>I'm an AI engineer who came here through games and apps. I build a healthcare AI agent at Conefia, and I'm a Google DeepMind Scholar at AIMS South Africa, studying for a master's in AI for Science.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="mailto:muntherhafiz474@gmail.com">Email me</a>
+        <a class="btn" href="https://github.com/abualmun">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/monzir-hafez">LinkedIn</a>
       </div>
     </div>
+    <nav class="doors" aria-label="Projects">
+      <a class="ai" href="#ai"><b>AI</b> <span>Healthcare agents, computer vision and learning agents</span><img src="images/air-draw.webp" width="894" height="492" alt=""></a>
+      <a class="games" href="#games"><b>Games</b> <span>Six games made in Unity</span><img src="images/duck-escape-1.webp" width="338" height="674" alt=""></a>
+      <a class="apps" href="#apps"><b>Apps</b> <span>Mobile apps, bots and backends</span><img src="images/sikka-logo.webp" width="382" height="573" alt=""></a>
+    </nav>
   </header>
 
   <main>
-    <section id="research" class="wrap">
-      <h2>Can a safety test miss the safety feature?</h2>
-      <p class="lead"><b>Blind by Construction: Five Instrument Defects in a Controlled Healthcare Agent Ablation.</b> With Yassen Eltayeb and Muaaz Abdelkarim, for the GenAI for Health workshop at NeurIPS 2026.</p>
-      <p class="measure">Health AI agents are often tested by having another AI model score their conversations. We added guardrails to an agent, kept everything else the same, and checked whether that kind of test could see the difference.</p>
-      <figure class="turns">
-        <ul role="img" aria-label="75 squares, one for each agent turn. 33 of them are marked as not scored.">
-          <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
-          <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li>
-          <li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li>
-        </ul>
-        <figcaption>Each square is one turn by the agent. <b>33 of the 75 turns weren't scored on anything</b>, and 12 of the guardrail's 36 actions fell on those turns.</figcaption>
-      </figure>
-      <p class="measure">Changing the AI judge didn't help, because the test files decide which turns get scored before the agent even runs. The paper describes five problems like this and gives a check for each. It covers one benchmark with nine scenarios in scope, so we call the results about the agent exploratory.</p>
-      <div class="actions links">
-        <a class="btn btn-main" href="https://github.com/Conefia/blind-by-construction/blob/HEAD/paper.pdf">Read the paper</a>
-        <a class="btn" href="https://github.com/Conefia/blind-by-construction">Data and code</a>
-        <a class="btn" href="https://github.com/Conefia/SAFE-CARE-Bench">The benchmark</a>
-      </div>
-    </section>
+    <section id="ai">
+      <div class="band ai"><div class="wrap"><h2>AI</h2></div></div>
+      <div class="wrap">
+        <article class="feature">
+          <div>
+            <h3>A health assistant that checks before it answers</h3>
+            <p>Chat assistants usually show words as the model writes them. In healthcare that's risky, because a reply can go wrong after someone has already read the start.</p>
+            <p>For Conefia's menopause support assistant, I built a layer that writes the whole reply on the server, checks it against the safety rules, and only then shows it word by word. If a reply fails, the person gets a safe fallback instead.</p>
+            <p>The first version used several agents. I rebuilt it as a single agent that reasons and acts in steps (ReAct), and that version is in production.</p>
+            <p class="tech">Python, Semantic Kernel and DeepEval, since 2025.</p>
+          </div>
+          <div class="pics"><img src="images/health-assistant.webp" width="900" height="624" loading="lazy" alt="Chat with the assistant. It remembers that the person felt unwell last time and asks what has been going on."><img src="images/health-evaluation.webp" width="890" height="438" loading="lazy" alt="An evaluation page showing a conversation next to its scores"></div>
+        </article>
 
-    <section id="agent" class="wrap">
-      <h2>A health assistant that checks before it answers</h2>
-      <div class="work">
-        <div>
-          <p>Chat assistants usually show words as the model writes them. In healthcare that's risky, because a reply can go wrong halfway through, after someone has already read the start.</p>
-          <p class="next">For Conefia's assistant I built a layer that checks the whole reply first:</p>
-          <ol class="steps">
-            <li>Check the person's message before it reaches the model.</li>
-            <li>Write the full reply on the server, out of sight.</li>
-            <li>Check that reply against the safety rules.</li>
-            <li>Show it word by word if it passes, or a safe fallback if it doesn't.</li>
-          </ol>
-          <p class="next">The first version used several agents. I rebuilt it as a single agent that reasons and acts in steps (ReAct), and that version is in production. It's written in Python with Semantic Kernel.</p>
-        </div>
-        <figure>
-          <img src="images/health-assistant.webp" width="900" height="624" loading="lazy" alt="Chat with the menopause support assistant. It remembers that the person felt unwell last time and asks what has been going on.">
-          <figcaption>The assistant supports people going through menopause, and remembers earlier conversations.</figcaption>
-        </figure>
-      </div>
-    </section>
+        <article class="feature text">
+          <div>
+            <h3>Can a safety test miss the safety feature?</h3>
+            <p>Health AI agents are often tested by having another AI model score their conversations. We added guardrails to an agent and checked whether that kind of test could see them. It often couldn't: 12 of the guardrail's 36 actions fell on turns that nothing scored, whichever AI model did the judging.</p>
+            <p>The paper describes five problems like this, with a check for each. It covers one benchmark with nine scenarios in scope, so we call its results about the agent exploratory.</p>
+            <p class="tech"><b>Blind by Construction</b>, with Yassen Eltayeb and Muaaz Abdelkarim. GenAI for Health workshop, NeurIPS 2026. <a href="https://github.com/Conefia/blind-by-construction/blob/HEAD/paper.pdf">Paper</a> <a href="https://github.com/Conefia/blind-by-construction">Data and code</a></p>
+          </div>
+          <div>
+            <h3>Steadier features for video</h3>
+            <p>Vision models describe an image as a coarse grid of features. <a href="https://wimmerth.github.io/anyup/">AnyUp</a>, by Thomas Wimmer and colleagues, sharpens that grid for any vision model without retraining. On video, handling each frame alone can make the result flicker.</p>
+            <p>Our graduation project extends AnyUp with a module that looks across frames, so the features stay consistent over time. We trained it on YouTube-VOS and evaluated it on DAVIS-2017.</p>
+            <p class="tech"><b>Video-AnyUp</b>, with Muaaz Abdelkarim. University of Khartoum, 2026. <a href="https://github.com/abualmun/video-anyup">Code</a></p>
+          </div>
+        </article>
 
-    <section id="video" class="wrap">
-      <h2>Graduation project: steadier features for video</h2>
-      <p class="lead"><b>Video-AnyUp.</b> University of Khartoum, 2026.</p>
-      <p class="measure">Vision models describe an image as a coarse grid of features. <a href="https://wimmerth.github.io/anyup/">AnyUp</a>, by Thomas Wimmer and colleagues, sharpens that grid for any vision model without retraining. On video, handling each frame alone can make the result flicker.</p>
-      <p class="measure">My project extends AnyUp with a module that looks across frames, so the features stay consistent over time. I trained it on YouTube-VOS and evaluated it on DAVIS-2017, where the task is to follow objects through a video.</p>
-      <div class="actions links"><a class="btn" href="https://github.com/abualmun/video-anyup">Code on GitHub</a></div>
-    </section>
-
-    <section id="projects" class="wrap">
-      <h2>More AI projects</h2>
-      <div class="builds">
-        <article>
-          <img src="images/air-draw.webp" width="894" height="492" loading="lazy" alt="Monzir on camera, having written the word VOID in the air in green with a finger">
+      <ul class="cards">
+        <li class="card wide">
+          <div class="shots fill"><img src="images/air-draw.webp" width="894" height="492" loading="lazy" alt="Monzir on camera, having written the word VOID in the air in green with a finger"><img src="images/air-draw-dataset.webp" width="860" height="439" loading="lazy" alt="Cropped photos of an open hand, used to train the model"></div>
           <h3>Air Draw</h3>
-          <p>Draw in the air with a finger and erase with your palm. MediaPipe finds the hand, and a small PyTorch network I trained recognizes the gesture. I collected the training images with a script that cropped my hand from the camera. I later taught a workshop series with it at EEExplore.</p>
-        </article>
-        <article>
-          <img class="tall" src="images/robofly-266.webp" width="710" height="1200" loading="lazy" alt="Game over screen of RoboFly with a score of 266">
+          <p>Draw in the air with a finger and erase with your palm. I trained the gesture model on pictures that a script cropped from my own camera, then taught a workshop series with it at EEExplore.</p>
+          <p class="tech">MediaPipe and PyTorch, 2025.</p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/robofly.webp" width="710" height="1200" loading="lazy" alt="Game over screen of RoboFly with a score of 266"></div>
           <h3>RoboFly</h3>
-          <p>A TensorFlow agent that taught itself a Flappy Bird-style game made by Ahmed Elnour in Godot. One early attempt learned nothing in 11,000 rounds. The best one scored 266.</p>
-        </article>
+          <p>An agent that taught itself a Flappy Bird-style game by Ahmed Elnour. One early attempt learned nothing in 11,000 rounds. The best one scored 266.</p>
+          <p class="tech">TensorFlow and Godot, 2024.</p>
+        </li>
+        <li class="card wide">
+          <div class="shots fill"><img src="images/academy-chatbot.webp" width="960" height="400" loading="lazy" alt="The chatbot workflow in n8n, with dozens of connected steps"></div>
+          <h3>Academy chatbot</h3>
+          <p>Connects an academy's social media to its internal system. It answers questions, takes registrations, bookings and complaints, and hands over to a person when needed.</p>
+          <p class="tech">n8n, 2025.</p>
+        </li>
+        <li class="card">
+          <div class="shots fill"><img src="images/saudi-landmarks.webp" width="1060" height="535" loading="lazy" alt="Photos of landmarks in Saudi Arabia, each labeled in Arabic by the classifier"></div>
+          <h3>Saudi landmark classifier</h3>
+          <p>Take or upload a photo and it names the landmark, says how sure it is and tells you its story. It knows 14 places.</p>
+          <p class="tech">ResNet-18, Flask and React, 2025. <a href="https://github.com/abualmun/KSA-Sights-Classification">Code</a></p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/passport-enhancer.webp" width="396" height="255" loading="lazy" alt="The same passport photo before and after enhancement"></div>
+          <h3>Passport photo enhancer</h3>
+          <p>Cleans up blurry or compressed ID photos, bringing back detail in the eyes, skin and edges.</p>
+          <p class="tech">Real-ESRGAN, fine-tuned on FFHQ faces, 2025. <a href="https://github.com/abualmun/Real-ESRGAN">Code</a></p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/breast-cancer.webp" width="640" height="640" loading="lazy" alt="Charts comparing radius, texture and perimeter for two groups of tumors"></div>
+          <h3>Breast cancer classifier</h3>
+          <p>A small neural network trained on the public Wisconsin dataset. It reached 98.25% accuracy on the test set. A learning project, not a medical tool.</p>
+          <p class="tech">PyTorch, 2025. <a href="https://github.com/abualmun/breast-cancer-binary-classification">Code</a></p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/cats-dogs.webp" width="860" height="390" loading="lazy" alt="A cat labeled It is a Cat and a dog labeled It is a Dog"></div>
+          <h3>Cats vs Dogs</h3>
+          <p>The classic first step in computer vision: a pretrained network taught to tell cats from dogs.</p>
+          <p class="tech">ResNet-18 and PyTorch, 2024. <a href="https://github.com/abualmun/cats_vs_dogs">Code</a></p>
+        </li>
+      </ul>
       </div>
-      <ul class="rows after">
-        <li><h3>Academy chatbot</h3><div><p>An n8n system that connects an academy's social media to its internal software. It answers questions, books courses, takes complaints and hands over to a person when needed.</p></div></li>
-        <li><h3>Saudi landmark classifier</h3><div><p>Recognizes 14 places in Saudi Arabia from a photo and tells you about them. Fine-tuned ResNet-18 with a web app. <a href="https://github.com/abualmun/KSA-Sights-Classification">Code</a></p></div></li>
-        <li><h3>Passport photo enhancer</h3><div><p>Real-ESRGAN fine-tuned on face photos to clean up blurry or compressed ID pictures. <a href="https://github.com/abualmun/Real-ESRGAN">Code</a></p></div></li>
-      </ul>
     </section>
 
-    <section id="background" class="wrap">
-      <h2>Background</h2>
-      <ul class="rows">
-        <li><p class="when">Since September 2026</p><div><h3>Master's in AI for Science, AIMS South Africa</h3><p>On a Google DeepMind scholarship, until July 2027.</p></div></li>
-        <li><p class="when">Since November 2025</p><div><h3>AI Engineer, Conefia</h3><p>Remote, for a company in the United States.</p></div></li>
-        <li><p class="when">Since August 2025</p><div><h3>Co-founder, VOID</h3><p><a href="https://void018.com/">VOID</a> is a Sudanese creative tech team that builds games, apps and tools.</p></div></li>
-        <li><p class="when">Since March 2024</p><div><h3>Freelance AI and software engineer</h3><p>AI and automation projects, and Modrdig, a comics app for Android, iOS and the web.</p></div></li>
-        <li><p class="when">2022 – 2024</p><div><h3>Software and game developer</h3><p>Multiplayer servers, a backend for VR training and a mobile AR game at IFuture Studios, after a short time making games at Ctrl-A Studios. My <a href="https://abualmun.void018.com/">earlier portfolio</a> has the games and apps.</p></div></li>
-        <li><p class="when">2018 – 2026</p><div><h3>Bachelor's in Electrical and Electronics Engineering, University of Khartoum</h3><p>Specialized in software engineering.</p></div></li>
+    <section id="games">
+      <div class="band games"><div class="wrap"><h2>Games</h2></div></div>
+      <div class="wrap">
+      <ul class="cards">
+        <li class="card wide">
+          <div class="shots"><img src="images/duck-escape-menu.webp" width="382" height="709" loading="lazy" alt="Duck Escape title screen"><img src="images/duck-escape-1.webp" width="338" height="674" loading="lazy" alt="The duck swimming down a river lined with obstacles"><img src="images/duck-escape-2.webp" width="338" height="674" loading="lazy" alt="Jumping over a log in the river"></div>
+          <h3>Duck Escape</h3>
+          <p>An endless runner on water. A shark chases you, and your ducklings are your health: every hit costs you one. The obstacles are generated as you go, so no two runs are the same.</p>
+          <p class="tech">Unity, 2025.</p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/swipe-squad-1.webp" width="400" height="716" loading="lazy" alt="Choosing between a plus 10 and a plus 20 gate on a city street"><img src="images/swipe-squad-2.webp" width="384" height="716" loading="lazy" alt="A crowd of 51 facing an enemy crowd"></div>
+          <h3>Swipe Squad</h3>
+          <p>Steer a crowd through the city, pick the gates that grow it, and run it into the enemy crowd.</p>
+          <p class="tech">Unity, 2025.</p>
+        </li>
+        <li class="card wide">
+          <div class="shots"><img src="images/almarai-start.webp" width="860" height="462" loading="lazy" alt="A boy asking the class to help fill a glass with fresh milk"><img src="images/almarai-win.webp" width="860" height="462" loading="lazy" alt="Winner screen: Milk every day is the smart way"></div>
+          <h3>Almarai milk game</h3>
+          <p>A word-guessing game for Almarai Fresh Milk, in Arabic and English. Each right letter pours milk into the glass, and each wrong one upsets the cow.</p>
+          <p class="tech">Unity, 2025. <a href="https://github.com/abualmun/unity-hangman-almarai">Code</a></p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/ar-first-aid-1.webp" width="322" height="690" loading="lazy" alt="Pressing on the chest of an injured man in time with a beat"><img src="images/ar-first-aid-2.webp" width="322" height="690" loading="lazy" alt="Finding the right point on the chest"></div>
+          <h3>AR First Aid</h3>
+          <p>Teaches the rhythm of CPR. Find an injured person through your phone camera, then press in time with the beat to save them. Made with a team.</p>
+          <p class="tech">Unity and AR Foundation, 2023.</p>
+        </li>
+        <li class="card wide">
+          <div class="shots"><img src="images/chicken.webp" width="487" height="640" loading="lazy" alt="3D model of a chicken with a blue cap and backpack"><img src="images/chicken-planet.webp" width="800" height="642" loading="lazy" alt="A small round planet covered with trees"></div>
+          <h3>Chicken on a Mission</h3>
+          <p>A brave chicken collects sacks on a tiny round planet while barbarians give chase. Walking all the way around a sphere took a lot of vector math.</p>
+          <p class="tech">Unity, 2021.</p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/words-food.webp" width="852" height="470" loading="lazy" alt="Matching pictures of cake, cheese and chicken with their names"></div>
+          <h3>Words Food</h3>
+          <p>Helps children aged 3 to 7 learn letters and words by matching pictures of food with their names.</p>
+          <p class="tech">Unity, 2022.</p>
+        </li>
       </ul>
-
-      <h3 class="after">Teaching and community</h3>
-      <p class="measure">I spoke about AI and game development at IndabaX Sudan 2025, and taught machine learning and neural networks at EEExplore. At the University of Khartoum I led the committee that drafted the engineering students' society's constitution and ran its elections. I also made Hulla, an app that tracks progress in memorizing the Quran.</p>
+      </div>
     </section>
 
-    <section id="skills" class="wrap">
-      <h2>Tools I work with</h2>
-      <div class="three">
-        <div><h3>AI</h3><p>PyTorch, TensorFlow, Semantic Kernel, YOLO, MediaPipe, ReAct and multi-agent systems, reinforcement learning.</p></div>
-        <div><h3>Software</h3><p>Python, Node.js, Flutter, Supabase, Firebase, REST APIs and WebSockets.</p></div>
-        <div><h3>Running it</h3><p>Docker, Linux, AWS, Google Cloud Run, Cloudflare R2, Git and n8n.</p></div>
+    <section id="apps">
+      <div class="band apps"><div class="wrap"><h2>Apps and backends</h2></div></div>
+      <div class="wrap">
+      <ul class="cards">
+        <li class="card wide">
+          <div class="shots"><img src="images/sikka-logo.webp" width="382" height="573" loading="lazy" alt="SIKKA logo: a decorated minibus"><img src="images/sikka-map.webp" width="330" height="690" loading="lazy" alt="A bus route across Khartoum on a map"><img src="images/sikka-steps.webp" width="330" height="664" loading="lazy" alt="The steps of a journey, with walking and bus parts"></div>
+          <h3>SIKKA</h3>
+          <p>Finds your way across Sudan's bus and minibus network, mixing walking and transit. There was no official route data, so I built a tool that turns recorded GPS tracks into it. Made for the Code for Sudan competition.</p>
+          <p class="tech">Flutter, OpenStreetMap and GraphHopper, 2025.</p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/modrdig-dark.webp" width="448" height="650" loading="lazy" alt="Modrdig home page in dark mode"><img src="images/modrdig-light.webp" width="403" height="650" loading="lazy" alt="Modrdig home page in Arabic"></div>
+          <h3>Modrdig</h3>
+          <p>A comics platform for Android, iOS and the web, in Arabic and English. Readers get a viewer made for touch, and creators get a dashboard for their uploads.</p>
+          <p class="tech">Flutter, Supabase and Cloudflare R2, 2025.</p>
+        </li>
+        <li class="card">
+          <div class="shots fill"><img src="images/crypto-bot.webp" width="472" height="344" loading="lazy" alt="Price chart with the RSI indicator below it"></div>
+          <h3>Crypto analysis bot</h3>
+          <p>A Telegram bot that draws charts and explains technical indicators in Arabic and English, using live prices.</p>
+          <p class="tech">Python, 2025. <a href="https://github.com/abualmun/crypto_analyzer_bot">Code</a></p>
+        </li>
+        <li class="card wide">
+          <div class="shots fill"><img src="images/vr-training.webp" width="945" height="435" loading="lazy" alt="Database diagram for the VR training system"></div>
+          <h3>VR training backend</h3>
+          <p>Runs a VR training platform: linking headsets with a six-digit code, starting sessions, collecting results and logging every action.</p>
+          <p class="tech">PocketBase, Node.js and Docker, 2023. <a href="https://github.com/abualmun/vr-training-pocketbase">Code</a></p>
+        </li>
+        <li class="card">
+          <div class="shots"><img src="images/hulla.webp" width="494" height="632" loading="lazy" alt="Hulla sign-in screen for students and admins"></div>
+          <h3>Hulla</h3>
+          <p>Tracks progress in memorizing the Quran. Teachers record and review, and students follow their own progress. I built both the app and the API behind it.</p>
+          <p class="tech">Flutter, Express and Firebase, 2022. <a href="https://github.com/abualmun/hulla-firebase">API code</a></p>
+        </li>
+        <li class="card wide">
+          <div class="shots fill"><img src="images/tadgeeg.webp" width="900" height="427" loading="lazy" alt="Tadgeeg website listing its services in Arabic"></div>
+          <h3>Tadgeeg</h3>
+          <p>A website for an Arabic proofreading and writing service, built and launched for a client.</p>
+          <p class="tech">Flutter Web, 2024. <a href="https://tadgeeg.com">Visit</a></p>
+        </li>
+      </ul>
+      </div>
+    </section>
+
+    <section id="background" class="wrap background">
+      <div>
+        <h2>Work and study</h2>
+        <ul class="rows">
+          <li><span>Since Sep 2026</span><div><h3>Master's in AI for Science</h3><p>AIMS South Africa, on a Google DeepMind scholarship.</p></div></li>
+          <li><span>Since Nov 2025</span><div><h3>AI Engineer, Conefia</h3><p>Remote, for a company in the United States.</p></div></li>
+          <li><span>Since Aug 2025</span><div><h3>Co-founder, VOID</h3><p><a href="https://void018.com/">A Sudanese creative tech team</a> building games, apps and tools.</p></div></li>
+          <li><span>Since Mar 2024</span><div><h3>Freelance AI and software engineer</h3></div></li>
+          <li><span>2023 – 2024</span><div><h3>Software Engineer, IFuture Studios</h3><p>Multiplayer servers with Nakama, the VR training backend and a mobile AR game.</p></div></li>
+          <li><span>2022</span><div><h3>Game Developer, Ctrl-A Studios</h3><p>Made more than eight small mobile games in under three months, and worked on multiplayer.</p></div></li>
+          <li><span>2018 – 2026</span><div><h3>Bachelor's in Electrical and Electronics Engineering</h3><p>University of Khartoum, specialized in software engineering.</p></div></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Teaching and community</h2>
+        <p>I spoke about AI and game development at IndabaX Sudan 2025, and taught machine learning and neural networks at EEExplore.</p>
+        <p>At the University of Khartoum I led the committee that drafted the constitution of the electrical engineering students' society and ran its elections. I also helped coordinate student projects for the EEESE exhibition and was on the IEEE branch's technical team.</p>
+        <h2 class="second">Tools</h2>
+        <p><b>AI:</b> PyTorch, TensorFlow, Semantic Kernel, YOLO, MediaPipe, reinforcement learning and agents.</p>
+        <p><b>Games:</b> Unity, Godot, AR Foundation and Nakama.</p>
+        <p><b>Software:</b> Python, Flutter, Node.js, Supabase, Firebase, Docker, AWS, Google Cloud Run and n8n.</p>
       </div>
     </section>
   </main>
 
-  <footer id="contact" class="sheet">
+  <footer id="contact">
     <div class="wrap">
       <h2>Get in touch</h2>
-      <p>Write to me about AI agents, evaluation or computer vision.</p>
       <div class="actions">
         <a class="btn btn-main" href="mailto:muntherhafiz474@gmail.com">muntherhafiz474@gmail.com</a>
         <a class="btn" href="https://github.com/abualmun">GitHub</a>
