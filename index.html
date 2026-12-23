@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monzir Hafez | AI Engineer</title>
+  <meta name="description" content="Monzir Hafez, AI engineer: healthcare AI agents, evaluation and computer vision. Google DeepMind Scholar at AIMS South Africa.">
+  <meta name="theme-color" content="#b9ead2">
+  <link rel="canonical" href="https://monzir.void018.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Monzir Hafez | AI Engineer">
+  <meta property="og:description" content="Healthcare AI agents, how to test them, and computer vision for video.">
+  <meta property="og:url" content="https://monzir.void018.com/">
+  <meta property="og:image" content="https://monzir.void018.com/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monzir Hafez, AI engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#research">Skip to research</a>
+
+  <header class="sheet">
+    <div class="wrap">
+      <nav class="nav" aria-label="Main">
+        <a href="#research">Research</a>
+        <a href="#agent">Health agent</a>
+        <a href="#video">Video</a>
+        <a href="#projects">Projects</a>
+        <a href="#background">Background</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <h1>Monzir Hafez</h1>
+      <div class="intro">
+        <p>I'm an AI engineer. At Conefia I build a healthcare AI agent and study how to test it. I'm also a Google DeepMind Scholar at AIMS South Africa, studying for a master's in AI for Science.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="mailto:muntherhafiz474@gmail.com">Email me</a>
+          <a class="btn" href="https://github.com/abualmun">GitHub</a>
+          <a class="btn" href="https://www.linkedin.com/in/monzir-hafez">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="research" class="wrap">
+      <h2>Can a safety test miss the safety feature?</h2>
+      <p class="lead"><b>Blind by Construction: Five Instrument Defects in a Controlled Healthcare Agent Ablation.</b> With Yassen Eltayeb and Muaaz Abdelkarim, for the GenAI for Health workshop at NeurIPS 2026.</p>
+      <p class="measure">Health AI agents are often tested by having another AI model score their conversations. We added guardrails to an agent, kept everything else the same, and checked whether that kind of test could see the difference.</p>
+      <figure class="turns">
+        <ul role="img" aria-label="75 squares, one for each agent turn. 33 of them are marked as not scored.">
+          <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+          <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li>
+          <li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li><li class="missed"></li>
+        </ul>
+        <figcaption>Each square is one turn by the agent. <b>33 of the 75 turns weren't scored on anything</b>, and 12 of the guardrail's 36 actions fell on those turns.</figcaption>
+      </figure>
+      <p class="measure">Changing the AI judge didn't help, because the test files decide which turns get scored before the agent even runs. The paper describes five problems like this and gives a check for each. It covers one benchmark with nine scenarios in scope, so we call the results about the agent exploratory.</p>
+      <div class="actions links">
+        <a class="btn btn-main" href="https://github.com/Conefia/blind-by-construction/blob/HEAD/paper.pdf">Read the paper</a>
+        <a class="btn" href="https://github.com/Conefia/blind-by-construction">Data and code</a>
+        <a class="btn" href="https://github.com/Conefia/SAFE-CARE-Bench">The benchmark</a>
+      </div>
+    </section>
+
+    <section id="agent" class="wrap">
+      <h2>A health assistant that checks before it answers</h2>
+      <div class="work">
+        <div>
+          <p>Chat assistants usually show words as the model writes them. In healthcare that's risky, because a reply can go wrong halfway through, after someone has already read the start.</p>
+          <p class="next">For Conefia's assistant I built a layer that checks the whole reply first:</p>
+          <ol class="steps">
+            <li>Check the person's message before it reaches the model.</li>
+            <li>Write the full reply on the server, out of sight.</li>
+            <li>Check that reply against the safety rules.</li>
+            <li>Show it word by word if it passes, or a safe fallback if it doesn't.</li>
+          </ol>
+          <p class="next">The first version used several agents. I rebuilt it as a single agent that reasons and acts in steps (ReAct), and that version is in production. It's written in Python with Semantic Kernel.</p>
+        </div>
+        <figure>
+          <img src="images/health-assistant.webp" width="900" height="624" loading="lazy" alt="Chat with the menopause support assistant. It remembers that the person felt unwell last time and asks what has been going on.">
+          <figcaption>The assistant supports people going through menopause, and remembers earlier conversations.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="video" class="wrap">
+      <h2>Graduation project: steadier features for video</h2>
+      <p class="lead"><b>Video-AnyUp.</b> University of Khartoum, 2026.</p>
+      <p class="measure">Vision models describe an image as a coarse grid of features. <a href="https://wimmerth.github.io/anyup/">AnyUp</a>, by Thomas Wimmer and colleagues, sharpens that grid for any vision model without retraining. On video, handling each frame alone can make the result flicker.</p>
+      <p class="measure">My project extends AnyUp with a module that looks across frames, so the features stay consistent over time. I trained it on YouTube-VOS and evaluated it on DAVIS-2017, where the task is to follow objects through a video.</p>
+      <div class="actions links"><a class="btn" href="https://github.com/abualmun/video-anyup">Code on GitHub</a></div>
+    </section>
+
+    <section id="projects" class="wrap">
+      <h2>More AI projects</h2>
+      <div class="builds">
+        <article>
+          <img src="images/air-draw.webp" width="894" height="492" loading="lazy" alt="Monzir on camera, having written the word VOID in the air in green with a finger">
+          <h3>Air Draw</h3>
+          <p>Draw in the air with a finger and erase with your palm. MediaPipe finds the hand, and a small PyTorch network I trained recognizes the gesture. I collected the training images with a script that cropped my hand from the camera. I later taught a workshop series with it at EEExplore.</p>
+        </article>
+        <article>
+          <img class="tall" src="images/robofly-266.webp" width="710" height="1200" loading="lazy" alt="Game over screen of RoboFly with a score of 266">
+          <h3>RoboFly</h3>
+          <p>A TensorFlow agent that taught itself a Flappy Bird-style game made by Ahmed Elnour in Godot. One early attempt learned nothing in 11,000 rounds. The best one scored 266.</p>
+        </article>
+      </div>
+      <ul class="rows after">
+        <li><h3>Academy chatbot</h3><div><p>An n8n system that connects an academy's social media to its internal software. It answers questions, books courses, takes complaints and hands over to a person when needed.</p></div></li>
+        <li><h3>Saudi landmark classifier</h3><div><p>Recognizes 14 places in Saudi Arabia from a photo and tells you about them. Fine-tuned ResNet-18 with a web app. <a href="https://github.com/abualmun/KSA-Sights-Classification">Code</a></p></div></li>
+        <li><h3>Passport photo enhancer</h3><div><p>Real-ESRGAN fine-tuned on face photos to clean up blurry or compressed ID pictures. <a href="https://github.com/abualmun/Real-ESRGAN">Code</a></p></div></li>
+      </ul>
+    </section>
+
+    <section id="background" class="wrap">
+      <h2>Background</h2>
+      <ul class="rows">
+        <li><p class="when">Since September 2026</p><div><h3>Master's in AI for Science, AIMS South Africa</h3><p>On a Google DeepMind scholarship, until July 2027.</p></div></li>
+        <li><p class="when">Since November 2025</p><div><h3>AI Engineer, Conefia</h3><p>Remote, for a company in the United States.</p></div></li>
+        <li><p class="when">Since August 2025</p><div><h3>Co-founder, VOID</h3><p><a href="https://void018.com/">VOID</a> is a Sudanese creative tech team that builds games, apps and tools.</p></div></li>
+        <li><p class="when">Since March 2024</p><div><h3>Freelance AI and software engineer</h3><p>AI and automation projects, and Modrdig, a comics app for Android, iOS and the web.</p></div></li>
+        <li><p class="when">2022 – 2024</p><div><h3>Software and game developer</h3><p>Multiplayer servers, a backend for VR training and a mobile AR game at IFuture Studios, after a short time making games at Ctrl-A Studios. My <a href="https://abualmun.void018.com/">earlier portfolio</a> has the games and apps.</p></div></li>
+        <li><p class="when">2018 – 2026</p><div><h3>Bachelor's in Electrical and Electronics Engineering, University of Khartoum</h3><p>Specialized in software engineering.</p></div></li>
+      </ul>
+
+      <h3 class="after">Teaching and community</h3>
+      <p class="measure">I spoke about AI and game development at IndabaX Sudan 2025, and taught machine learning and neural networks at EEExplore. At the University of Khartoum I led the committee that drafted the engineering students' society's constitution and ran its elections. I also made Hulla, an app that tracks progress in memorizing the Quran.</p>
+    </section>
+
+    <section id="skills" class="wrap">
+      <h2>Tools I work with</h2>
+      <div class="three">
+        <div><h3>AI</h3><p>PyTorch, TensorFlow, Semantic Kernel, YOLO, MediaPipe, ReAct and multi-agent systems, reinforcement learning.</p></div>
+        <div><h3>Software</h3><p>Python, Node.js, Flutter, Supabase, Firebase, REST APIs and WebSockets.</p></div>
+        <div><h3>Running it</h3><p>Docker, Linux, AWS, Google Cloud Run, Cloudflare R2, Git and n8n.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="sheet">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p>Write to me about AI agents, evaluation or computer vision.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="mailto:muntherhafiz474@gmail.com">muntherhafiz474@gmail.com</a>
+        <a class="btn" href="https://github.com/abualmun">GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/monzir-hafez">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
